@@ -159,14 +159,14 @@ function Car3DViewer({ car, color }: { car: CarSpec; color: CarColor }) {
 
 function ColorPicker({ colors, selected, onSelect }: { colors: CarColor[]; selected: CarColor; onSelect: (c: CarColor) => void }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-xs text-slate-500 uppercase tracking-wider">Color</span>
-      <div className="flex gap-2">
+    <div className="flex items-center gap-4">
+      <span className="text-[10px] text-slate-500 uppercase tracking-[0.15em] font-semibold">Color</span>
+      <div className="flex gap-2.5">
         {colors.map((c) => (
-          <button key={c.name} onClick={() => onSelect(c)} className={`w-8 h-8 rounded-full border-2 transition-all ${selected.name === c.name ? "border-violet-400 scale-110 shadow-lg" : "border-slate-700 hover:border-slate-500"}`} style={{ background: c.gradient }} title={c.name} />
+          <button key={c.name} onClick={() => onSelect(c)} className={`color-swatch w-8 h-8 rounded-full border-2 ${selected.name === c.name ? "active border-violet-400" : "border-slate-700/50 hover:border-slate-500"}`} style={{ background: c.gradient }} title={c.name} />
         ))}
       </div>
-      <span className="text-xs text-slate-400">{selected.name}</span>
+      <span className="text-xs text-slate-300 font-medium">{selected.name}</span>
     </div>
   );
 }
@@ -185,12 +185,14 @@ function SpecGrid({ car }: { car: CarSpec }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
       {specs.map((s) => (
-        <div key={s.label} className="glass-light rounded-xl p-3 hover:border-violet-500/20 transition-colors">
-          <div className="flex items-center gap-2 mb-1">
-            <Ico d={s.icon} className="w-3.5 h-3.5 text-violet-400" />
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider">{s.label}</span>
+        <div key={s.label} className="spec-card rounded-xl p-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-7 h-7 rounded-lg bg-violet-500/10 flex items-center justify-center">
+              <Ico d={s.icon} className="w-3.5 h-3.5 text-violet-400" />
+            </div>
+            <span className="text-[10px] text-slate-500 uppercase tracking-wider font-medium">{s.label}</span>
           </div>
-          <p className="text-sm font-semibold text-white leading-tight">{s.value}</p>
+          <p className="text-sm font-bold text-white leading-tight">{s.value}</p>
         </div>
       ))}
     </div>
@@ -374,18 +376,18 @@ function AIChat({ car }: { car: CarSpec }) {
 function CarCard({ car, isActive, onClick }: { car: CarSpec; isActive: boolean; onClick: () => void }) {
   return (
     <button onClick={onClick}
-      className={`text-left rounded-xl p-4 transition-all duration-300 w-full ${isActive ? "glass border-violet-500/40 shadow-lg shadow-violet-500/10 scale-[1.02]" : "glass-light hover:border-slate-600 hover:scale-[1.01]"}`}>
-      <div className="flex items-start justify-between mb-2">
+      className={`text-left rounded-xl p-4 transition-all duration-300 w-full ${isActive ? "car-card-active" : "glass-light hover:border-slate-600"}`}>
+      <div className="flex items-start justify-between mb-2.5">
         <div>
-          <span className="text-xs text-slate-500">{car.brand}</span>
-          <h3 className="text-white font-bold">{car.name}</h3>
+          <span className="text-[10px] text-slate-600 uppercase tracking-wider font-medium">{car.brand}</span>
+          <h3 className={`font-bold ${isActive ? "text-white" : "text-slate-300"}`}>{car.name}</h3>
         </div>
-        <span className={`text-sm font-bold ${isActive ? "text-violet-400" : "text-slate-400"}`}>{car.price}</span>
+        <span className={`text-sm font-bold px-2 py-0.5 rounded-md ${isActive ? "bg-violet-500/15 text-violet-400" : "text-slate-500"}`}>{car.price}</span>
       </div>
-      <div className="flex items-center gap-3 text-xs text-slate-500">
-        <span>{car.horsepower}hp</span>
-        <span>{car.fuelType}</span>
-        <span className="flex items-center gap-0.5">{Array.from({ length: car.safetyRating }).map((_, i) => <IcoStar key={i} c="w-3 h-3 text-yellow-500" />)}</span>
+      <div className="flex items-center gap-3 text-[11px] text-slate-500">
+        <span className="px-1.5 py-0.5 rounded bg-slate-800/60 border border-slate-700/30">{car.horsepower}hp</span>
+        <span className="px-1.5 py-0.5 rounded bg-slate-800/60 border border-slate-700/30">{car.fuelType}</span>
+        <span className="flex items-center gap-0.5 ml-auto">{Array.from({ length: car.safetyRating }).map((_, i) => <IcoStar key={i} c="w-3 h-3 text-yellow-500" />)}</span>
       </div>
     </button>
   );
@@ -404,28 +406,36 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-30 bg-black/60 backdrop-blur-xl border-b border-slate-800/50">
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center">
+      <nav className="fixed top-0 left-0 right-0 z-30 nav-blur">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
               <Ico d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h3" className="w-4 h-4 text-white" />
             </div>
-            <span className="text-lg font-bold text-white">Virtual<span className="text-violet-400">Showroom</span> <span className="text-xs text-cyan-400 font-medium">AI</span></span>
+            <div>
+              <span className="text-lg font-bold text-white tracking-tight">Virtual<span className="gradient-text-static">Showroom</span></span>
+              <div className="flex items-center gap-1.5">
+                <span className="relative flex h-1.5 w-1.5"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" /></span>
+                <span className="text-[10px] text-slate-500 uppercase tracking-wider">AI Assistant Online</span>
+              </div>
+            </div>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => setShowCompare(true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-light text-sm text-slate-300 hover:text-white hover:border-violet-500/30 transition-colors">
+            <button onClick={() => setShowCompare(true)} className="flex items-center gap-1.5 px-4 py-2 rounded-xl glass-light text-sm text-slate-300 hover:text-white hover:border-violet-500/30 transition-all duration-300">
               <IcoCompare c="w-4 h-4" /> Compare
             </button>
-            <a href="https://github.com/inayat-s-baloch/virtual-showroom-ai" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-white transition-colors">GitHub</a>
           </div>
         </div>
       </nav>
 
-      <div className="pt-14 flex flex-col lg:flex-row min-h-screen">
+      <div className="pt-16 flex flex-col lg:flex-row min-h-screen">
         {/* Sidebar - Car Gallery */}
-        <aside className="lg:w-72 xl:w-80 border-r border-slate-800/50 bg-black/30 p-4 lg:h-[calc(100vh-56px)] lg:sticky lg:top-14 overflow-y-auto">
-          <h2 className="text-xs text-slate-500 uppercase tracking-widest mb-3 px-1">Showroom Collection</h2>
-          <div className="space-y-2">
+        <aside className="lg:w-72 xl:w-80 sidebar-bg p-5 lg:h-[calc(100vh-64px)] lg:sticky lg:top-16 overflow-y-auto">
+          <div className="flex items-center justify-between mb-4 px-1">
+            <h2 className="text-xs text-slate-500 uppercase tracking-[0.2em] font-semibold">Collection</h2>
+            <span className="text-[10px] text-slate-700 font-medium">{CARS.length} models</span>
+          </div>
+          <div className="space-y-2.5">
             {CARS.map((car) => (
               <CarCard key={car.id} car={car} isActive={selectedCar.id === car.id} onClick={() => changeCar(car)} />
             ))}
@@ -433,17 +443,17 @@ export default function Home() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 p-6 lg:p-8 max-w-5xl">
+        <main className="flex-1 p-6 lg:p-10 max-w-5xl">
           {/* Car Header */}
-          <div className="mb-6 animate-fade-in">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-400 text-xs font-medium">{selectedCar.category}</span>
-              <span className="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-medium">{selectedCar.year}</span>
+          <div className="mb-8 animate-fade-in">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-500/15 text-violet-400 text-xs font-medium">{selectedCar.category}</span>
+              <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/15 text-cyan-400 text-xs font-medium">{selectedCar.year}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.1]">
               {selectedCar.brand} <span className="gradient-text">{selectedCar.name}</span>
             </h1>
-            <div className="flex items-center gap-4 mt-2">
+            <div className="flex items-center gap-4 mt-3">
               <span className="text-2xl font-bold gradient-text-gold">{selectedCar.price}</span>
               <span className="flex items-center gap-1 text-sm text-slate-400">
                 {Array.from({ length: selectedCar.safetyRating }).map((_, i) => <IcoStar key={i} c="w-4 h-4 text-yellow-500" />)}
@@ -453,29 +463,29 @@ export default function Home() {
           </div>
 
           {/* 3D Viewer */}
-          <div className="glass rounded-2xl p-6 mb-6 animate-slide-up">
+          <div className="glass rounded-2xl p-8 mb-6 animate-slide-up showroom-floor">
             <Car3DViewer car={selectedCar} color={selectedColor} />
-            <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <ColorPicker colors={selectedCar.colors} selected={selectedColor} onSelect={setSelectedColor} />
-              <span className="text-xs text-slate-500">Drag to rotate | Click arrows or toggle auto-rotate</span>
+              <span className="text-[11px] text-slate-600 font-medium uppercase tracking-wider">Drag to rotate &bull; Auto-rotate available</span>
             </div>
           </div>
 
           {/* Description */}
-          <div className="glass rounded-2xl p-6 mb-6 animate-fade-in">
-            <p className="text-slate-300 leading-relaxed">{selectedCar.description}</p>
-            <div className="flex flex-wrap gap-2 mt-4">
+          <div className="glass rounded-2xl p-7 mb-6 animate-fade-in">
+            <p className="text-slate-300 leading-relaxed text-[15px]">{selectedCar.description}</p>
+            <div className="flex flex-wrap gap-2 mt-5">
               {selectedCar.highlights.map((h) => (
-                <span key={h} className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-medium">{h}</span>
+                <span key={h} className="px-3 py-1.5 rounded-lg bg-violet-500/8 border border-violet-500/15 text-violet-300 text-xs font-medium backdrop-blur-sm">{h}</span>
               ))}
             </div>
           </div>
 
           {/* Tabs: Specs / Features */}
-          <div className="mb-4 flex gap-2">
+          <div className="mb-5 flex gap-2">
             {(["specs", "features"] as const).map((t) => (
               <button key={t} onClick={() => setActiveTab(t)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === t ? "bg-violet-500/20 text-violet-400 border border-violet-500/30" : "glass-light text-slate-400 hover:text-white"}`}>
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${activeTab === t ? "bg-violet-500/15 text-violet-400 border border-violet-500/25 shadow-lg shadow-violet-500/5" : "glass-light text-slate-500 hover:text-white"}`}>
                 {t === "specs" ? "Specifications" : "Features"}
               </button>
             ))}
@@ -505,8 +515,16 @@ export default function Home() {
       {showCompare && <CompareModal car={selectedCar} onClose={() => setShowCompare(false)} />}
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 py-6 px-6 text-center">
-        <p className="text-sm text-slate-500">Virtual Showroom AI — Interactive Car Shopping Experience. Built with Next.js &amp; Claude AI.</p>
+      <footer className="border-t border-slate-800/30 py-10 px-6 bg-gradient-to-t from-[#020208] to-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center">
+              <Ico d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h3" className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-bold text-white">VirtualShowroom <span className="text-xs text-slate-500 font-medium">AI</span></span>
+          </div>
+          <p className="text-sm text-slate-600">Interactive Car Shopping Experience &mdash; Built with Next.js &amp; Claude AI</p>
+        </div>
       </footer>
     </div>
   );
